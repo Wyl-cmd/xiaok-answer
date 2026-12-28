@@ -270,7 +270,7 @@ public class BankActivity extends Activity {
                 if (nm.endsWith(".xlsx") || nm.endsWith(".xls")) {
                     try {
                         ExcelImport.Analysis an = ExcelImport.analyze(getContentResolver().openInputStream(uri), nm);
-                        showMappingDialog(an);
+                        importExcel(an);
                     } catch (Throwable t) {
                         Toast.makeText(this, "解析失败: " + t, Toast.LENGTH_LONG).show();
                     }
@@ -302,6 +302,30 @@ public class BankActivity extends Activity {
         e.setInputType(InputType.TYPE_CLASS_NUMBER);
         e.setText(String.valueOf(v));
         return e;
+    }
+
+    /** 自动识别列映射 → 直接导入；结果框里留「改列映射」给需要手动调的情况 */
+    private void importExcel(final ExcelImport.Analysis an) {
+        java.util.List<String[]> rows = ExcelImport.build(an);
+        int n = 0;
+        for (String[] r : rows) {
+            Bank.addItem(r[0], r[1], r.length > 2 ? r[2] : "", BankIO.srcName);
+            n++;
+        }
+        render();
+        sendBroadcast(new Intent("com.kxns.xiaok.RELOAD").setPackage(getPackageName()));
+        String how = an.m.headerRow >= 0 ? ("表头：第" + (an.m.headerRow + 1) + "行") : "无表头：列特征推断";
+        new AlertDialog.Builder(this)
+                .setTitle("已自动导入")
+                .setMessage("识别方式：" + how
+                        + "\n列映射：题干列 " + (an.m.stem + 1) + " / 答案列 " + (an.m.ans + 1)
+                        + " / 选项列 " + (an.m.optStart + 1) + "-" + (an.m.optEnd + 1)
+                        + "\n\n导入 " + n + " 题（题库共 " + Bank.ITEMS.size() + " 题）"
+                        + (ImportStats.info.isEmpty() ? "" : "\n" + ImportStats.info)
+                        + ImportStats.summary())
+                .setPositiveButton("好", null)
+                .setNeutralButton("改列映射", (d, w) -> showMappingDialog(an))
+                .show();
     }
 
     private void showMappingDialog(final ExcelImport.Analysis an) {

@@ -10,7 +10,7 @@ KS="${KEYSTORE:-/home/kali/work/jiugui-game/mod/keys/kxns-mod.keystore}"
 KS_ALIAS="${KS_ALIAS:-kxns}"
 KS_PASS="${KS_PASS:-kxnsmod2026}"
 
-OUT_NAME="${OUT_NAME:-小K答题_v1.1.4.apk}"
+OUT_NAME="${OUT_NAME:-小K答题_v1.1.5.apk}"
 B="$PROJ/build"
 rm -rf "$B"
 mkdir -p "$B/gen" "$B/classes" "$B/dex"

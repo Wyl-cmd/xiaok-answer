@@ -74,7 +74,7 @@ public class HomeActivity extends Activity {
         root.addView(title);
 
         TextView sub = new TextView(this);
-        sub.setText("自动答题 · 本地题库 · 免 root · v1.1.4");
+        sub.setText("自动答题 · 本地题库 · 免 root · v1.1.5");
         sub.setTextColor(0xFF8A919C);
         sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         sub.setPadding(0, dp(4), 0, dp(8));
@@ -139,7 +139,7 @@ public class HomeActivity extends Activity {
         root.addView(s3.wrap, lp(0, dp(10), 0, 0));
 
         TextView foot = new TextView(this);
-        foot.setText("空想网络安全（kxns）：Wyl-k · 小K答题 v1.1.4");
+        foot.setText("空想网络安全（kxns）：Wyl-k · 小K答题 v1.1.5");
         foot.setTextColor(0xFF8A919C);
         foot.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10);
         foot.setGravity(Gravity.CENTER_HORIZONTAL);
