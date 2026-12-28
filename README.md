@@ -18,7 +18,7 @@
 - **题库管理**：按来源列出，可启用/停用/删除；题库名搜索（中文 / 拼音首字母）
 - **自学习**：未命中的题干+选项写进 `unknown.jsonl`（外部存储 app 目录）
 - **悬着窗诊断日志**：`/sdcard/Android/media/com.kxns.xiaok/kxns.log`，首页可看/一键复制
-- **演示答题**：内置 15 题自测（单选5/判断5/多选5）
+- 测试用的「答题宿主」是独立 App（不在本仓库）
 
 ## 安装 / 使用
 
@@ -52,8 +52,6 @@ java/com/kxns/xiaok/
   XlsIO.java          旧 xls（POI）
   TextBankIO.java     纯文本题库解析
   ImportStats.java / Tuning.java / DiagLog.java
-  DemoActivity.java   演示答题
-  MainActivity.java   旧版入口（保留）
 docs/BANK_FORMAT.md   题库格式规范
 ```
 

@@ -74,7 +74,7 @@ public class HomeActivity extends Activity {
         root.addView(title);
 
         TextView sub = new TextView(this);
-        sub.setText("自动答题 · 本地题库 · 免 root · v1.1.3");
+        sub.setText("自动答题 · 本地题库 · 免 root · v1.1.4");
         sub.setTextColor(0xFF8A919C);
         sub.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         sub.setPadding(0, dp(4), 0, dp(8));
@@ -124,9 +124,7 @@ public class HomeActivity extends Activity {
 
         // ③ 答题
         Sect s3 = section("③ 测试与工具");
-        Button bDemo = button("演示答题（测试）");
-        bDemo.setOnClickListener(v -> startActivity(new Intent(this, DemoActivity.class)));
-        s3.content.addView(bDemo, lp(0, 0, 0, dp(8)));
+        s3.content.addView(desc("演示答题已拆成独立 App（quizhost），本页只剩工具。"));
         Button bClip = button("剪贴板搜题");
         bClip.setOnClickListener(v -> clipSearch());
         s3.content.addView(bClip);
@@ -141,7 +139,7 @@ public class HomeActivity extends Activity {
         root.addView(s3.wrap, lp(0, dp(10), 0, 0));
 
         TextView foot = new TextView(this);
-        foot.setText("空想网络安全（kxns）：Wyl-k · 小K答题 v1.1.3");
+        foot.setText("空想网络安全（kxns）：Wyl-k · 小K答题 v1.1.4");
         foot.setTextColor(0xFF8A919C);
         foot.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10);
         foot.setGravity(Gravity.CENTER_HORIZONTAL);
