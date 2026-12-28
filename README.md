@@ -46,6 +46,7 @@ java/com/kxns/xiaok/
   AutoService.java    无障碍服务（读屏/匹配/悬浮球/点击/翻页）
   Bank.java           题库 + TF-IDF/LCS
   BankIO.java         导入分派
+  BankActivity.java   题库页（搜索/导入/启停/删除）
   ExcelImport.java    xlsx 网格 → 列映射
   OfficeIO.java       docx / doc 解析
   XlsIO.java          旧 xls（POI）
