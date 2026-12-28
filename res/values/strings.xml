@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">小K答题</string>
+    <string name="acc_desc">系统界面辅助：读取当前界面的文字内容并在本地资料中匹配（kxns · Wyl-k）</string>
+</resources>
